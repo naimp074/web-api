@@ -1,31 +1,29 @@
 import { Card, Button, Col } from "react-bootstrap";
 
-function Noticia() {
+const Noticia = ({ noticia }) => {
+  const { title, description, url, urlToImage, source } = noticia;
+
   return (
-    <Col md={4} className="mb-4">
-      <Card>
-        <Card.Img
-          variant="top"
-          src="https://via.placeholder.com/150"
-          alt="Imagen noticia"
-        />
+    <Col>
+      <Card className="h-100 shadow-sm">
+        {urlToImage && (
+          <Card.Img variant="top" src={urlToImage} alt={title} />
+        )}
         <Card.Body>
-          <Card.Title>Título noticia</Card.Title>
-          <Card.Text>
-            Descripción breve de la noticia que viene de la API...
-          </Card.Text>
+          <Card.Title>{title}</Card.Title>
+          <Card.Text>{description}</Card.Text>
           <Button
             variant="primary"
-            href="#"
+            href={url}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Ver noticia completa
+            Leer más en {source.name}
           </Button>
         </Card.Body>
       </Card>
     </Col>
   );
-}
+};
 
 export default Noticia;

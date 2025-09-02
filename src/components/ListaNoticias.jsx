@@ -1,14 +1,18 @@
-import { Container, Row } from "react-bootstrap";
+import Noticia from "./Noticias";
+import { Row } from "react-bootstrap";
 
-function ListaNoticias() {
+const ListaNoticias = ({ noticias }) => {
+  if (!noticias || noticias.length === 0) {
+    return <p className="text-center">No se encontraron noticias.</p>;
+  }
+
   return (
-    <Container>
-      <Row>
-        {/* Aquí mapearemos las noticias */}
-        <p>No hay noticias aún...</p>
-      </Row>
-    </Container>
+    <Row xs={1} md={2} lg={3} className="g-4">
+      {noticias.map((noticia, index) => (
+        <Noticia key={index} noticia={noticia} />
+      ))}
+    </Row>
   );
-}
+};
 
 export default ListaNoticias;

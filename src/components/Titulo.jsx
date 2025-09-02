@@ -1,11 +1,5 @@
-import { Container } from "react-bootstrap";
-
-function Titulo() {
-  return (
-    <Container className="text-center my-4">
-      <h1>Noticias</h1>
-    </Container>
-  );
-}
+const Titulo = () => {
+  return <h1 className="text-center mb-4">📰 Noticias en React</h1>;
+};
 
 export default Titulo;

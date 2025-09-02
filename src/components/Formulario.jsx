@@ -1,24 +1,30 @@
-import { Form, Container } from "react-bootstrap";
+import { Form } from "react-bootstrap";
 
-function Formulario() {
+const Formulario = ({ setCategoria }) => {
+  const categorias = [
+    "general",
+    "business",
+    "entertainment",
+    "health",
+    "science",
+    "sports",
+    "technology",
+  ];
+
   return (
-    <Container className="mb-4">
-      <Form>
-        <Form.Group controlId="categoria">
-          <Form.Label>Buscar por categoría:</Form.Label>
-          <Form.Select>
-            <option value="general">General</option>
-            <option value="business">Negocios</option>
-            <option value="entertainment">Entretenimiento</option>
-            <option value="health">Salud</option>
-            <option value="science">Ciencia</option>
-            <option value="sports">Deportes</option>
-            <option value="technology">Tecnología</option>
-          </Form.Select>
-        </Form.Group>
-      </Form>
-    </Container>
+    <Form className="mb-4">
+      <Form.Group>
+        <Form.Label className="fw-bold">Selecciona una categoría</Form.Label>
+        <Form.Select onChange={(e) => setCategoria(e.target.value)}>
+          {categorias.map((cat) => (
+            <option key={cat} value={cat}>
+              {cat.charAt(0).toUpperCase() + cat.slice(1)}
+            </option>
+          ))}
+        </Form.Select>
+      </Form.Group>
+    </Form>
   );
-}
+};
 
 export default Formulario;
